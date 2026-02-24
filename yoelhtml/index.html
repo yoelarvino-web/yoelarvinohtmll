@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Yoel Arvino</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ===== ANIMASI MASUK HALUS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .delay-1 { animation-delay: .2s; }
+    .delay-2 { animation-delay: .4s; }
+    .delay-3 { animation-delay: .6s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== NAVBAR UNDERLINE ===== */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #ec4899;
+      transition: width .3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ===== PROJECT CARD ===== */
+    .project-card {
+      transition: all .4s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+
+    /* ===== BUTTON SMOOTH ===== */
+    .btn-smooth {
+      transition: all .3s ease;
+    }
+    .btn-smooth:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body class="bg-pink-50 text-gray-800">
+
+<!-- Navbar -->
+<nav class="bg-white shadow fixed w-full z-10">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+    <h1 class="font-bold text-xl text-pink-600">Yoel Arvino</h1>
+    <ul class="flex gap-6 font-medium">
+      <li><a href="#about" class="nav-link hover:text-pink-500">About</a></li>
+      <li><a href="#profile" class="nav-link hover:text-pink-500">Profile</a></li>
+      <li><a href="#projects" class="nav-link hover:text-pink-500">Projects</a></li>
+      <li><a href="#contact" class="nav-link hover:text-pink-500">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="h-screen flex items-center justify-center bg-gradient-to-r from-pink-500 to-rose-500 text-white">
+  <div class="text-center px-4 fade-up">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+      Halo 👋 Saya <span class="text-pink-200">Yoel Arvino</span>
+    </h2>
+    <p class="text-lg mb-6 delay-1 fade-up">Frontend Developer | UI Designer</p>
+    <a href="#profile"
+       class="bg-white text-pink-600 px-6 py-2 rounded-full font-semibold btn-smooth delay-2 fade-up">
+      Lihat Profil
+    </a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="max-w-6xl mx-auto px-4 py-20 fade-up">
+  <h3 class="text-3xl font-bold text-center mb-8">About Me</h3>
+  <p class="text-center max-w-2xl mx-auto text-gray-700">
+    Saya seorang developer yang berfokus pada frontend dan desain UI.
+    Saya senang membuat website yang modern, interaktif, dan nyaman digunakan.
+  </p>
+</section>
+
+<!-- Profile -->
+<section id="profile" class="max-w-6xl mx-auto px-4 py-20 fade-up delay-1">
+  <div class="bg-white rounded-xl shadow-lg p-8 flex flex-col md:flex-row items-center gap-10">
+    <img src="p1.jpeg"
+         class="w-56 h-56 rounded-full object-cover border-4 border-pink-400 shadow-md
+                transition hover:scale-105">
+    <div>
+      <h3 class="text-3xl font-bold mb-2">Yoel Arvino</h3>
+      <p class="text-pink-500 font-semibold mb-4">Frontend Developer</p>
+      <p class="text-gray-700 max-w-xl">
+        Saya adalah seorang web developer yang fokus membuat tampilan website
+        modern dengan animasi halus dan pengalaman pengguna yang baik.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="bg-white py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-bold text-center mb-10 fade-up">Projects</h3>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-pink-50 rounded-xl shadow overflow-hidden project-card fade-up delay-1">
+        <img src="p2.jpeg.png" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <h4 class="font-bold text-xl mb-2">CSS Tailwind</h4>
+          <p class="text-gray-700">Portfolio dengan Tailwind CSS.</p>
+        </div>
+      </div>
+
+      <div class="bg-pink-50 rounded-xl shadow overflow-hidden project-card fade-up delay-2">
+        <img src="p3.jpeg" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <h4 class="font-bold text-xl mb-2">Kalkulator</h4>
+          <p class="text-gray-700">Project UKK kelas 10.</p>
+        </div>
+      </div>
+
+      <div class="bg-pink-50 rounded-xl shadow overflow-hidden project-card fade-up delay-3">
+        <img src="p4.jpeg" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <h4 class="font-bold text-xl mb-2">Merakit PC</h4>
+          <p class="text-gray-700">Belajar hardware.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="max-w-6xl mx-auto px-4 py-20 fade-up">
+  <h3 class="text-3xl font-bold text-center mb-8">Contact</h3>
+  <div class="bg-white rounded-xl shadow-lg p-8 max-w-xl mx-auto">
+    <form class="flex flex-col gap-4">
+      <input type="text" placeholder="Nama" class="border rounded-lg px-4 py-2 focus:ring focus:ring-pink-300">
+      <input type="email" placeholder="Email" c
